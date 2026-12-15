@@ -1,0 +1,17 @@
+{
+  "values": [
+    "minecraft:mushroom_fields",
+    {
+      "id": "biomesoplenty:fungal_jungle",
+      "required": false
+    },
+    {
+      "id": "forge:is_mushroom",
+      "required": false
+    },
+    {
+      "id": "c:mushroom",
+      "required": false
+    }
+  ]
+}

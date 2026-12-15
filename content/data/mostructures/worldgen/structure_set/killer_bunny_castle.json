@@ -1,0 +1,30 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "minecraft:villages",
+        "mostructures:abandoned_church",
+        "mostructures:big_pyramid",
+        "mostructures:ice_tower",
+        "mostructures:jungle_pyramid",
+        "mostructures:lighthouse",
+        "mostructures:pillager_mines",
+        "mostructures:moai",
+        "mostructures:pillager_factory",
+        "mostructures:villager_tower"
+      ],
+      "their_zones": false
+    },
+    "salt": 181239001,
+    "separation": 22,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:killer_bunny_castle",
+      "weight": 1
+    }
+  ]
+}

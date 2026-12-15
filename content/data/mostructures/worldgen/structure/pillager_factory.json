@@ -1,0 +1,37 @@
+{
+  "biomes": "#mostructures:has_structure/pillager_factory",
+  "horizon:start_checks": {
+    "terrain_radius": 2,
+    "terrain_range": 25
+  },
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 7,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "maxCount": 7,
+          "minCount": 5,
+          "type": "minecraft:pillager",
+          "weight": 2
+        },
+        {
+          "maxCount": 5,
+          "minCount": 2,
+          "type": "minecraft:vindicator",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "mostructures:factory/base",
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 583957395,
+    "separation": 16,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:pirate_ship",
+      "weight": 1
+    }
+  ]
+}

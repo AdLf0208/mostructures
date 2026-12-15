@@ -1,0 +1,23 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "mostructures:abandoned_church",
+        "mostructures:sphinx",
+        "minecraft:villages"
+      ],
+      "their_zones": false
+    },
+    "salt": 139284294,
+    "separation": 25,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:big_pyramid",
+      "weight": 1
+    }
+  ]
+}

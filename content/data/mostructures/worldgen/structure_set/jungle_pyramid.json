@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 112178642,
+    "separation": 22,
+    "spacing": 25,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:jungle_pyramid",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "biomes": "#mostructures:has_structure/lighthouse",
+  "horizon:start_checks": {
+    "terrain_radius": 2,
+    "terrain_range": 40
+  },
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 80,
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 65
+  },
+  "start_pool": "mostructures:lighthouse/towers",
+  "step": "surface_structures",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

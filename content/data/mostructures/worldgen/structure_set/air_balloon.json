@@ -1,0 +1,22 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "mostructures:the_castle_in_the_sky",
+        "mostructures:moai"
+      ],
+      "their_zones": false
+    },
+    "salt": 19483148,
+    "separation": 12,
+    "spacing": 22,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:air_balloon",
+      "weight": 1
+    }
+  ]
+}

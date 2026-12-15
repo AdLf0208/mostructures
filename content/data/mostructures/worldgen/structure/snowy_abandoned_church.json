@@ -1,0 +1,36 @@
+{
+  "biomes": "#mostructures:has_structure/snowy_abandoned_church",
+  "horizon:start_checks": {
+    "terrain_radius": 2,
+    "terrain_range": 40
+  },
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 7,
+  "spawn_overrides": {
+    "monster": {
+      "bounding_box": "full",
+      "spawns": [
+        {
+          "maxCount": 7,
+          "minCount": 3,
+          "type": "minecraft:zombie",
+          "weight": 1
+        }
+      ]
+    }
+  },
+  "start_height": {
+    "absolute": 0
+  },
+  "start_pool": "mostructures:abandoned/village/plates_snowy",
+  "step": "surface_structures",
+  "structure_set_to_avoid": [
+    "mostructures:lighthouse",
+    "mostructures:moai",
+    "mostructures:pillager_factory"
+  ],
+  "terrain_adaptation": "beard_thin",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": true
+}

@@ -1,0 +1,18 @@
+{
+  "horizon_revision": "0a875da91dbb0fdcb7ba8c42c11341aa229af51a",
+  "horizon_mixins_revision": "e59da9094f0c2fdda6c627fe9eff22dec6a906f0",
+  "horizon_mixins_patch_sha256": "52eaeef7cac10d894066635dc46b12f76d877416317f06eaf385f176de5e1c35",
+  "game": "26.3",
+  "api": "0.2",
+  "sdk_surface_sha256": "09767c0d4be1b004b229ccec70f5d052b555e0a1c67a0cec9bfdaf960fe8d3e9",
+  "artifact": "content",
+  "native": false,
+  "ported_from": {
+    "mod_id": "mostructures",
+    "name": "Mo' Structures",
+    "version": "1.6.0+1.21.1",
+    "file": "mostructures-neoforge-1.6.0+1.21.1.jar",
+    "sha256": "63b41898366ac6370c1cbff7879fa23fce3ebc53ab12a1e66188d6106836f709",
+    "license": "LGPL-3.0-only"
+  }
+}

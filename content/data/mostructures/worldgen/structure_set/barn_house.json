@@ -1,0 +1,25 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "minecraft:villages",
+        "mostructures:abandoned_church",
+        "mostructures:killer_bunny_castle",
+        "mostructures:villager_market",
+        "minecraft:woodland_mansions"
+      ],
+      "their_zones": false
+    },
+    "salt": 265757307,
+    "separation": 16,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:barn_house",
+      "weight": 1
+    }
+  ]
+}

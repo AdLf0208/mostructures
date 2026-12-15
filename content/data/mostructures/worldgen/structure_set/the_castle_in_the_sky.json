@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "salt": 423494938,
+    "separation": 22,
+    "spacing": 32,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:the_castle_in_the_sky",
+      "weight": 1
+    }
+  ]
+}

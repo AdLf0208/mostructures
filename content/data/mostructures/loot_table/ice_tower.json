@@ -1,0 +1,45 @@
+{
+  "pools": [
+    {
+      "bonus_rolls": 2,
+      "entries": [
+        {
+          "name": "minecraft:cobweb",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "name": "minecraft:iron_axe",
+          "type": "minecraft:item",
+          "weight": 1
+        },
+        {
+          "name": "minecraft:iron_ingot",
+          "type": "minecraft:item",
+          "weight": 5
+        },
+        {
+          "name": "minecraft:bone_meal",
+          "type": "minecraft:item",
+          "weight": 2
+        },
+        {
+          "modifier": [
+            {
+              "count": {
+                "max": 5,
+                "min": 1,
+                "type": "minecraft:uniform"
+              },
+              "type": "minecraft:set_count"
+            }
+          ],
+          "name": "minecraft:bone",
+          "type": "minecraft:item"
+        }
+      ],
+      "rolls": 15
+    }
+  ],
+  "type": "minecraft:chest"
+}

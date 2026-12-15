@@ -1,0 +1,27 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "minecraft:villages",
+        "mostructures:ice_tower",
+        "mostructures:barn_house",
+        "mostructures:killer_bunny_castle",
+        "mostructures:lighthouse",
+        "mostructures:moai",
+        "mostructures:pillager_mines"
+      ],
+      "their_zones": false
+    },
+    "salt": 139204924,
+    "separation": 16,
+    "spacing": 34,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:pillager_factory",
+      "weight": 1
+    }
+  ]
+}

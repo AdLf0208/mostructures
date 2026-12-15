@@ -1,0 +1,30 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "minecraft:villages",
+        "mostructures:ice_tower",
+        "mostructures:killer_bunny_castle",
+        "mostructures:lighthouse",
+        "mostructures:moai",
+        "mostructures:pillager_factory",
+        "mostructures:barn_house",
+        "mostructures:villager_market",
+        "mostructures:villager_tower",
+        "minecraft:woodland_mansions"
+      ],
+      "their_zones": false
+    },
+    "salt": 19296726,
+    "separation": 16,
+    "spacing": 26,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:tavern",
+      "weight": 1
+    }
+  ]
+}

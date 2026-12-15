@@ -1,0 +1,20 @@
+{
+  "biomes": "#mostructures:has_structure/moai",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "max_inclusive": {
+      "above_bottom": 150
+    },
+    "min_inclusive": {
+      "above_bottom": 105
+    },
+    "type": "uniform"
+  },
+  "start_pool": "mostructures:air/balloons",
+  "step": "surface_structures",
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

@@ -1,0 +1,21 @@
+{
+  "biomes": "#mostructures:has_structure/the_castle_in_the_sky",
+  "max_distance_from_center": 80,
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "max_inclusive": {
+      "above_bottom": 120
+    },
+    "min_inclusive": {
+      "above_bottom": 90
+    },
+    "type": "uniform"
+  },
+  "start_pool": "mostructures:castle/bottom",
+  "step": "surface_structures",
+  "structure_set_to_avoid": [],
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

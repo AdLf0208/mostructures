@@ -1,0 +1,15 @@
+{
+  "biomes": "#mostructures:has_structure/pirate_ship",
+  "liquid_settings": "ignore_waterlogging",
+  "max_distance_from_center": 80,
+  "size": 7,
+  "spawn_overrides": {},
+  "start_height": {
+    "absolute": 58
+  },
+  "start_pool": "mostructures:pirateship/bottomlower",
+  "step": "surface_structures",
+  "structure_set_to_avoid": [],
+  "type": "minecraft:jigsaw",
+  "use_expansion_hack": false
+}

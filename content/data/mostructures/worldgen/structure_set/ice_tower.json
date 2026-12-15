@@ -1,0 +1,25 @@
+{
+  "placement": {
+    "horizon:exclusion_zone": {
+      "chunk_count": 3,
+      "other_sets": [
+        "minecraft:villages",
+        "mostructures:abandoned_church",
+        "mostructures:lighthouse",
+        "mostructures:moai",
+        "mostructures:villager_tower"
+      ],
+      "their_zones": false
+    },
+    "salt": 964058305,
+    "separation": 20,
+    "spacing": 28,
+    "type": "minecraft:random_spread"
+  },
+  "structures": [
+    {
+      "structure": "mostructures:ice_tower",
+      "weight": 1
+    }
+  ]
+}
