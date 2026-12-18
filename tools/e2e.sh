@@ -76,8 +76,8 @@
 set -euo pipefail
 export LC_ALL=C
 
-CAMPAIGN=/home/adlf/Desktop/all_the_mods_10_rust_rewrite
-PORT=$CAMPAIGN/ports/mostructures
+CAMPAIGN=${CAMPAIGN:-$PWD}
+PORT=${PORT:-$CAMPAIGN}
 SHARED=$CAMPAIGN/ports/_shared/bin/horizon-7ec3f5b
 CTL=${CTL:-$SHARED/horizon-ctl}
 GAME=${GAME:-$SHARED/horizon-client}
@@ -85,6 +85,14 @@ RES=${RES:-${HORIZON_RES:-/home/adlf/Desktop/horizon/.local/horizon-client/26.3}
 SOCK=${SOCK:-/home/adlf/.cache/horizon-e2e/scratch/mostructures-e2e.sock}
 E2E_TMP=${E2E_TMP:-/home/adlf/.cache/horizon-e2e/scratch}
 CONTENT_DIR=${CONTENT_DIR:-$PORT/content}
+# The harness cd's into a scratch directory before launching the game. A
+# relative CONTENT_DIR (the hosted workflow sets CONTENT_DIR=content) would
+# then name a directory that does not exist there, and --dev-mod would load
+# nothing with no warning: resolve it against the caller's directory once.
+case "$CONTENT_DIR" in
+    /*) ;;
+    *) CONTENT_DIR=$(cd "$CONTENT_DIR" && pwd) ;;
+esac
 CONTROL=${CONTROL:-0}
 SELFTEST=${SELFTEST:-0}
 NO_SNOWY=${NO_SNOWY:-0}
@@ -120,8 +128,17 @@ fail() { echo "FAIL: $*" >&2; exit 1; }
 ctl() { "$CTL" --socket "$SOCK" "$@"; }
 chat_of() { jq -r '.chat[0] // ""' 2>/dev/null || echo ""; }
 
+# The static fidelity check compares against the ATM10 jar under the campaign
+# tree. A hosted runner has the flat port layout and no jar, so the check is a
+# local gate there; the in-game legs below still assert the carried data.
+VERIFY_SKIP_REASON=""
 if [ "$SKIP_VERIFY" = 1 ]; then
-    echo "== jar comparison skipped (SKIP_VERIFY=1) =="
+    VERIFY_SKIP_REASON="SKIP_VERIFY=1"
+elif [ ! -f "$CAMPAIGN/ports/_shared/licence-cache/mostructures-neoforge-1.6.0+1.21.1.jar" ]; then
+    VERIFY_SKIP_REASON="ATM10 jar not present under $CAMPAIGN/ports/_shared/licence-cache (hosted flat layout)"
+fi
+if [ -n "$VERIFY_SKIP_REASON" ]; then
+    echo "== jar comparison skipped ($VERIFY_SKIP_REASON) =="
 else
     say "data fidelity: carried content vs the artefact and 26.3"
     python3 "$PORT/tools/verify_content.py" --content "$CONTENT_DIR" --resources "$RES" \
@@ -185,6 +202,19 @@ for bad in "Couldn't parse data file" "invalid world generation field" "Unknown 
     fi
 done
 echo "no worldgen/data-file refusal in the log"
+
+# A dev content that failed to load leaves no structures behind, which a later
+# /locate would report only as an unknown id: say it here, with the log lines.
+log_diag() {
+    ctl logs --lines 8000 2>/dev/null | grep -E "Horizon: |Couldn't parse|invalid|Unknown|refus" | tail -25 >&2 || true
+}
+if [ "$CONTROL" != 1 ]; then
+    if grep -q "mod mostructures content not loaded" <<<"$LOG"; then
+        log_diag
+        fail "the dev content mostructures did not load"
+    fi
+    grep "Horizon: content from " <<<"$LOG" | tail -2 || true
+fi
 
 # ---------------- second carried loot table: castle_misc ----------------
 # A second of the 17 carried tables, read from a container in the carried
@@ -1446,8 +1476,10 @@ if [ "$LOOT_ONLY" != 1 ]; then
         reply=$(ctl command "locate structure $id" 2>&1 || true)
         line=$(echo "$reply" | chat_of)
         echo "locate $id -> $line"
-        grep -q "The nearest $id is at" <<<"$line" \
-            || fail "$id did not locate from its carried structure set: $reply"
+        if ! grep -q "The nearest $id is at" <<<"$line"; then
+            log_diag
+            fail "$id did not locate from its carried structure set: $reply"
+        fi
         if [ -z "$SITE" ]; then
             SITE=$(sed -n 's/.*is at \[\([0-9-]*\), ~, \([0-9-]*\)\].*/\1 \2/p' <<<"$line")
         fi
