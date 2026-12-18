@@ -1315,28 +1315,184 @@ check-slice sole structural `no horizon-mod.toml`
 (`check-slice-loot17.log`). **Publishable: no** (held; first-publication
 route still needs an owner repository decision — see Next slice).
 
+## Publication-ready slice 2026-12-15 (round 19) — author repo created, hosted pipeline green
+
+**Owner ruling executed:** created the author repo (public — every sibling
+author repo is public with a "Horizon port of ..." description, checked
+read-only; URL in the slice report). No registry PR and no release were
+created (orchestrator follow-ups). Package bytes unchanged (sha re-measured
+at gate and end; both held copies identical). No root manifest fabricated;
+the package manifest stays `content/horizon-mod.toml` (`version = "0.1.1"`).
+
+**Gate (log `gate-publishready.log`):** fresh repo view -> not found
+(pre-create); PR search on horizon-rust/horizon-mods -> `[]`
+(first-publication state); sha baseline; curation inventory (include port
+tree `content/`, `tools/`, `patches/`, notes, README, licences,
+compatibility.json; exclude `target/`, `content/target/`, built `*.hmod`
+copies, scratch/evidence outside the port tree). Sibling convention
+checked read-only (`pocket_storage` root listing) and mirrored.
+
+**Repo push:** curated copy in `/tmp/opencode/mostr-repo` (324 files +
+`.gitignore`), pushed `main` (one 403 secondary-rate-limit on create,
+backed off sparse, succeeded on retry; token-URL remote after initial
+credential failure). Listing proof via trees API: 400 paths on main; the
+only `.png` is the carried mod icon (source asset, not junk); no
+`target/`, no `.jar`, no root `.hmod`.
+
+**Hosted asserting leg (manual template fallback — `gh-slice.sh` prepare
+needs a registry entry this new repo lacks; stated):** branch
+`test/github-actions-<mod>` carries the adapted workflow (content-only:
+no native-build; Nightly pair as GAME/CTL with `--dev-mod content`; pin
+via workflow `SDK_PIN` env since no root `[native]` manifest exists;
+ladder = runner-built `cargo-horizon-mod` package build + `notice.py` +
+check/fits; `SKIP_VERIFY=1` in-workflow because `verify_content.py`
+needs the local licence-cache jar — static fidelity stays a local gate;
+harness `CAMPAIGN`/`PORT` path adaptation on the test branch only).
+Run 49542074304 failed at the jar lookup (ladder green); after the
+stated adaptation, run **49543422685 success**: e2e default
+`PASS ... EXIT:0` (locates incl. ice_tower, barrel 22 filled / 30 items),
+inverted SELFTEST `EXIT:1`. Logs mirrored under
+`ports/_shared/evidence/github-actions-probes/<mod>/run-49543422685/`
+(text only). In-workflow rebuild sha differs from held bytes (309 entries
+both; package never uploaded by design, per-entry diff not possible);
+held copies unchanged (re-measured). **Verify-then-clean:** listings
+quoted; scratch clone deleted after verify (listed in report).
+
+**Gates:** strict e2e both forms EXIT:0 (`strict-publishready.log`,
+`strict-mostr-publishready.log`); skills PASS; check-slice sole
+structural `no horizon-mod.toml` (`check-slice-publishready.log`).
+**Publishable: pending orchestrator** (repo + hosted green exist; release
+tag + registry PR are orchestrator steps, merge-state checked first).
+
 ## Next slice
 
-**Family:** loot-table series complete (17/17). Next slice is a
-**publication-readiness** slice, not more loot: the held package
-(`dfb5e10a…`, 744,083 B) has never been published and this port has no
-author repo (`gh repo view AdLf0208/mostru*ctures` → not found, quoted
-every slice since LOOT12). Needs an owner/orchestrator ruling on the
-repository route (create author repo vs maintainer-side route) before
-any `gh`-based publish flow; also re-check registry state first
-(`gh pr view`/entry version list) per the 2026-12-15 merge-state ruling
-before any PR/publish action.
+**Family:** orchestrator publication steps for this port (author repo +
+hosted green now exist): create the release asset + registry PR
+(first publication — port not on main; PR search returned `[]` at gate),
+title per ruling (`Add mostructures 0.1.1` for a first publication),
+checking merge state first (`gh pr view` + main entry versions).
 
-**Exact gap line:** coverage row *"17 loot tables … 17 of 17 rolled"* —
-no static-only tables remain; the remaining gap is publication, not
-evidence: the port is held/not-on-main with no author repo.
+**Exact gap line:** coverage complete (17/17 rolled); remaining gap is
+publication mechanics only — no author-repo release asset exists yet and
+no registry entry exists.
 
 **Why it fits the tier:** content-only held package, LGPL-3.0 rank 1;
-`kind` stays `mod`. No data change is proposed by that slice itself.
+`kind` stays `mod`; no data change proposed by that slice itself.
 
-**Concrete assertion:** registry/repo state read via `gh` short commands
-(single `gh repo view`, `gh pr list` for the id, entry version list on
-main), recorded verbatim; no repo created, nothing published without the
-ruling. If a route is ruled, the asserting leg is the hosted pipeline
-run (`gh-slice.sh`) on `test/github-actions-mostru*ctures` with logs
-mirrored locally, green ladder + e2e.
+**Concrete assertion:** release asset byte-equal to held sha (re-measured
+after download from the release), registry entry version `0.1.1` naming
+that sha, and `check` green on the staged entry (fetch.sh red until
+maintainer stages is expected and stated, per campaign rule).
+
+## Audit-close slice 2026-12-16 (round 20) — Next slice was publication, which merged; coverage complete, bytes unchanged
+
+**No version bump, no repack, no `[[versions]]` record, no registry or PR
+change in this slice.** The held package is byte-identical before and after:
+`ports/mostructures/mostructures.hmod` **744,083 B**, sha256
+`dfb5e10ae2d7e54a149e733f2c285b5514d0a2689f5e9a31679f032971a12e1a` (also
+`content/mostructures.hmod`). No root `horizon-mod.toml` was fabricated.
+
+**Gate first** (log `ports/_shared/evidence/mostructures/gate-topup-2026-12-16.log`):
+- the notes tail `## Next slice` (quoted at gate) was the orchestrator
+  publication steps (release asset + registry PR). It is now **done**: PR
+  horizon-mods **#2324 `Add mostructures 0.1.1` MERGED** at
+  `2026-12-15T14:34:06Z`; main's `mods/mostructures.toml` carries
+  `version = "0.1.1"` with sha256 `dfb5e10a…` (owners `["AdLf0208"]`, kind
+  `mod`); release `mostructures-0.1.1` on the author repo carries
+  `mostructures.hmod` **744,083 B**, digest `sha256:dfb5e10a…` = the held
+  bytes. So no workable Gaps/coverage row remains: the coverage table is
+  complete (17/17 loot tables rolled; structures/sets/pools/tags/processor
+  lists/lang tested; the Java classes are the documented tier deviation) and
+  the only listed gap (publication) has merged. This slice is an
+  **audit-close**.
+- `licence-gate.py mostructures` → exit 0 (`LGPL-3.0-only status=pending ->
+  dispatchable`); `dispatch-gate.py mostructures` → exit 0 with `registry ->
+  not on main: a first publication`; that line is **stale**:
+  `gh api .../contents/mods/mostructures.toml` shows our entry on main, so
+  the registry maps need an orchestrator refresh (`ports/_shared` is outside
+  this slice's write ownership). `precheck-mod.py mostructures` → exit 0
+  DISPATCHABLE, LGPL rank 1, worldgen content.
+- Manifest: `content/horizon-mod.toml` `version = "0.1.1"`, `api = "0.2"`,
+  no `[native]`/pin field (0 matches) → **no recut** (the pin is an identity
+  field and this content manifest has none; same verdict as LOOT6).
+- Author repo: `AdLf0208/mostructures` PUBLIC, default `main`; branch
+  `test/github-actions-mostructures` at `9259b18`.
+
+**GH-first proof (Tier G primary, no local slot):**
+- `gh-slice.sh route mostructures --kind full --dry-run` → `ROUTE_BACKEND=github`,
+  rationale `circle token invalid/suspended -> GH (probe /me failed; owner
+  action to restore Circle account/token)`, `GH_CORE_PCT=91`, ledger
+  `28168/30000`.
+- `gh-slice.sh prepare mostructures --dry-run` → **exit 1, recorded**:
+  `ERROR: .../ports/mostructures/horizon-mod.toml missing (not a slice port?)`
+  (content-only layout: the manifest lives in `content/`; precedent: manual
+  template fallback).
+- `gh-slice.sh dispatch mostructures --kind full --backend github` →
+  `ROUTE_DECISION backend=github kind=full override=--backend (route said
+  github)`, `RUN_ID=49543422685` (the standing run for the branch head was
+  adopted, not re-run). `gh-slice.sh watch mostructures 49543422685` →
+  `RUN_CONCLUSION=success`. `gh-slice.sh mirror` refreshed the text logs
+  (`no e2e-shots artifact`; verdict lines `PASS: carried structures locate …`,
+  `FAIL: SELFTEST: spruce_trapdoor is present; the inverted assertion expected
+  none`, `EXIT:0`/`EXIT:1`).
+- Standing run **49543422685** (success, branch head `9259b18`, 2026-12-15):
+  - ladder: `hmodtool-build.log` runner-built cargo-horizon-mod `EXIT:0`;
+    `package-build.log`: `Built ./target/horizon-mod/mostructures.hmod`,
+    `mostructures 0.1.1 (mod, API 0.2, both)`, `no code: content only, nothing
+    to run`, fits n/a, `EXIT:0`. The in-workflow rebuild sha `d74e41f5…`
+    (737,778 B, 309 entries) differs from the held `dfb5e10a…` (744,083 B) by
+    toolchain/compression only: the package is never uploaded and both held
+    copies were re-measured unchanged. No fmt/clippy/test steps exist in the
+    content-only adaptation (no Rust in the package; the job keeps the
+    template's name).
+  - e2e: `prepare.log` `nightly-2026-12-13-7ec3f5b is prepared. EXIT:0`;
+    `e2e-human.log` `container 20 66 1 -> 22 filled slot(s), 30 items total`,
+    `PASS: carried structures locate (incl. ice_tower via c:is_snowy), an
+    unknown id is refused, carried templates place, and a carried loot table
+    rolls a parsed stack count in an in-game container`, `EXIT:0`;
+    `e2e-selftest.log` `FAIL: SELFTEST: spruce_trapdoor is present; the
+    inverted assertion expected none`, `EXIT:1`.
+  - No screenshot in any leg (offscreen launch, parsed ctl replies only), so
+    no frame was exported and no visual claim is made.
+- Branch tree vs port tree (shallow clone read): `content/` identical except
+  the local-only built `.hmod` copies and `target/`; `tools/e2e.sh` identical
+  except the branch's path adaptation (`CAMPAIGN`/`PORT`/`SHARED` defaults);
+  notes differ only by the round-19 section written after the branch push. So
+  the standing run is on the final package bytes.
+
+**Gates on final bytes:** `check-e2e-logs.py mostructures-e2e --strict` →
+**189 logs, ok=189, missing-exit=0, bad-exit=0, EXIT:0**; `check-skills.py
+--notes ports/mostructures` → PASS; `verify-sdk-package.py mostructures` →
+**1/1**; `check-slice.py mostructures --strict` → **EXIT:1, sole problem
+`no horizon-mod.toml`** (same structural limitation as LOOT3–LOOT17: it
+requires a root native manifest with a `[native]` pin, while this package's
+manifest is `content/horizon-mod.toml` with no pin).
+
+Skills: superpowers/using-superpowers,writing-plans,verification-before-completion; BeautifulRust/rust-best-practices (loaded; no Rust change in this slice)
+
+**Artefact prune (idle-checked):** no export cache, no `native-<pin>-<hash>`
+dir and no `target/*.per-port` tree existed for this content-only port
+(`ports/mostructures/target/` is empty); the temporary branch clone
+`/tmp/opencode/mostr-audit-branch` was deleted after the tree comparison.
+
+## Next slice
+
+**Family:** next-pin re-verification of the carried worldgen + loot headline
+legs.
+
+**Exact gap line:** the coverage rows `17 loot tables | tested (in game) …`
+and `21 structures (mostructures:generic) | tested` must stay tested at the
+next pin; the documented deviations (2 Java-only processor entries dropped,
+the lake-exclusion mixin and mob tints not carried) are re-checked against the
+new pin's surface before any new work is chosen.
+
+**Why it fits the tier:** `data` tier, content-only package, no code change
+proposed; a pin move is the only thing that can unblock or break the carried
+JSON, and the same e2e legs already assert it.
+
+**Concrete assertion:** at the next pin, launch with `--dev-mod content` and
+assert `locate structure mostructures:ice_tower` answers a position (not
+`There is no structure with type`), then `setblock … barrel{LootTable:
+"mostructures:pirate_ship_cargo_misc"}`, `ctl interact`, and `ctl container`
+returns > 0 filled slots; the `SELFTEST=1` copy must still print `FAIL …
+expected 0` with `EXIT:1`.
